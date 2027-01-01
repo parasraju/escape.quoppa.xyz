@@ -1,8 +1,9 @@
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 export const URL_ = process.env.APP_URL ?? 'http://localhost:5199/';
-export const SHOTS = new URL('./shots/', import.meta.url).pathname;
+export const SHOTS = fileURLToPath(new URL('./shots/', import.meta.url));
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const isPhone = (w, h) => Math.min(w, h) <= 500;
